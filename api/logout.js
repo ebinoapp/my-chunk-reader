@@ -1,0 +1,1 @@
+'use strict';const {clearCookie,sameOrigin,headers}=require('../lib/auth');module.exports=(req,res)=>{headers(res);if(req.method!=='POST')return res.status(405).end();if(!sameOrigin(req))return res.status(403).end();clearCookie(res);return res.status(200).json({ok:true})};
