@@ -1,0 +1,309 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#faf9f6"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Chunk Reader"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg"><title>My Chunk Reader</title><style>
+:root{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN',sans-serif;color:#263646;background:#faf9f6}*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}.app{max-width:740px;margin:auto;height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) 22px env(safe-area-inset-bottom)}.view{display:none;flex:1;min-height:0;flex-direction:column;overflow:hidden}.view.active{display:flex}.top{display:flex;justify-content:space-between;align-items:center;padding:12px 0 8px;flex:none}.link{background:none;border:0;color:#196862;font-weight:700;padding:6px 2px}.brand{font-size:14px;color:#647580;letter-spacing:.1em}.head{flex:none;margin:5px 0 13px}.head h1{font:700 clamp(26px,5.3vw,34px)/1.16 Georgia,serif;margin:0 0 11px}.meta{display:flex;justify-content:space-between;align-items:center;color:#647683;font-size:13px;gap:12px}.pill{color:#3d7777;background:#e9f3f1;border:1px solid #cfe0dd;border-radius:50px;padding:4px 12px;font-size:12px;max-width:85%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.modes{display:flex;flex:none;gap:7px;margin-bottom:17px}.mode{flex:1;background:#fff;border:1px solid #e0e0db;border-radius:15px 15px 0 0;padding:13px 5px;color:#607381;white-space:nowrap}.mode.active{border-top:4px solid #10807a;padding-top:10px;color:#293b45;font-weight:700}.progress{height:6px;border-radius:6px;background:#e7e7e1;margin:0 0 17px;flex:none;overflow:hidden}.progress>div{height:100%;width:0;background:#0c817d;border-radius:6px;transition:width .2s}.reader-card{position:relative;flex:1;min-height:0;overflow:hidden;background:white;border:1px solid #deded8;border-radius:20px;box-shadow:0 8px 26px #29484a10}.passage{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:none}.passage::-webkit-scrollbar{display:none}.passage-content{padding:0 28px;font:500 clamp(23px,5.3vw,30px)/2.02 Georgia,'Times New Roman',serif;overflow-wrap:break-word}.chunk{color:#aeb7ba;cursor:pointer;border-radius:3px;white-space:pre-wrap}.chunk.done{color:#293944}.chunk.current{color:#24343b;background:#ffe969;box-shadow:0 0 0 3px #ffe969}.slash{color:#d85b65;padding:0 .22em}.blank{color:#087e78;border-bottom:2px dashed #087e78;white-space:nowrap;padding:0 3px;font-family:Georgia,serif;font-weight:bold}.filled{color:#056f63;background:#dff6ed;padding:1px 3px;border-radius:4px;font-weight:700}.inline-translation{display:block;font:400 15px/1.5 -apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN',sans-serif;color:#116966;text-align:center;margin:12px 0 20px;white-space:normal}.card-footer{position:absolute;bottom:0;left:0;right:0;padding:11px 20px 15px;background:linear-gradient(to bottom,#ffffff00,#fff 22%);display:flex;justify-content:space-between;align-items:center;color:#8b999c;font-size:12px;pointer-events:none}.card-footer button{pointer-events:auto}.helper{min-height:54px;display:flex;align-items:center;justify-content:center;text-align:left;color:#647781;font-size:12px;line-height:1.5;padding:10px 0 4px;flex:none}.bottom{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0;flex:none}.primary{background:#0a817e;color:white;border:0;border-radius:13px;padding:15px 20px;font-weight:700}.secondary{border:1px solid #e0ded6;background:white;border-radius:13px;padding:14px 16px;color:#304251}.next{width:65%;font-size:17px}.gear{width:56px;font-size:21px}.bottomnote{text-align:center;color:#76868f;font-size:12px;margin:1px 0 13px;flex:none}.settings{display:none;position:absolute;bottom:105px;left:22px;right:22px;background:white;border:1px solid #dfdfd9;border-radius:16px;z-index:5;box-shadow:0 12px 35px #172d3330;padding:15px}.settings.open{display:block}.settings-line{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:8px 0;color:#47626a}.settings-line input{max-width:90px}.shelf-tools{display:flex;gap:8px;margin:10px 0}.search{width:100%;padding:13px;border:1px solid #dfddd4;border-radius:12px;background:white}.list{overflow:auto;flex:1;min-height:0}.book{width:100%;border:1px solid #e0dfd8;background:white;border-radius:16px;padding:16px;text-align:left;margin-bottom:9px}.book strong{display:block}.book small{display:block;color:#77888b;margin-top:6px}.resultTop{padding:16px 0 0;color:#607887;letter-spacing:.14em}.bigScore{font-size:clamp(70px,19vw,120px);font-weight:800;line-height:1.12;letter-spacing:-.05em}.bigScore span{font-size:20px;letter-spacing:0;font-weight:400;color:#607887}.resultDesc{color:#617682}.resultArea{overflow:auto;flex:1;min-height:0;margin:18px 0;color:#657780}.actions{display:flex;flex-direction:column;gap:10px;margin:8px 0 16px}.actions button{width:100%;min-height:54px}.quizHeading{display:flex;justify-content:space-between;align-items:center;color:#617985;padding:12px 0 18px}.dots{display:flex;gap:5px;max-width:62%;overflow:hidden}.dot{background:#deded7;width:9px;height:9px;border-radius:50%;flex:none}.dot.active{background:#0b7772;width:24px;border-radius:8px}.question{background:#0a817d;color:white;border-radius:20px;padding:22px;margin-bottom:18px}.question h2{font-size:clamp(20px,5vw,27px);line-height:1.5;margin:13px 0 0}.question small{color:#b8e4df}.answers,.reviews{min-height:0;flex:1;overflow:auto}.answer{width:100%;display:flex;gap:16px;align-items:center;text-align:left;background:white;border:1px solid #dfdfd7;border-radius:16px;padding:17px;margin:0 0 11px;line-height:1.55}.answer.selected{border:2px solid #08817c;background:#eff9f6}.letter{flex:none;border:2px solid #0b7e79;color:#0b7e79;border-radius:50%;width:37px;height:37px;display:grid;place-items:center;font-weight:700}.answer.selected .letter{background:#0b7e79;color:white}.quizBottom{display:flex;flex-direction:column;gap:8px;padding:12px 0 18px}.quizBottom button{width:100%;min-height:52px}.reviewScore{font-size:76px;font-weight:800;line-height:1.2}.reviewScore span{font-size:19px;font-weight:400;color:#657780}.review{border-radius:17px;background:#fceff0;padding:20px;margin:12px 0}.review.ok{background:#eaf5f2}.review h3{margin:0 0 12px;line-height:1.4}.review p{margin:7px 0;color:#5e7382}.explain{background:#edf7f5;color:#0a6965;padding:13px;border-radius:11px;line-height:1.55;margin-top:10px}.notice{background:#edf7f5;color:#176861;border-radius:12px;padding:12px;font-size:13px;line-height:1.5;margin:8px 0}.reviewPassage{background:white;border:1px solid #dfdfd9;border-radius:18px;padding:23px;flex:1;min-height:0;overflow:auto;white-space:pre-wrap;font:500 clamp(20px,5vw,26px)/1.8 Georgia,serif}.hide{display:none!important}@media(max-height:750px){.passage-content{font-size:23px;line-height:1.8}.helper{min-height:34px}.modes{margin-bottom:10px}.progress{margin-bottom:10px}.bottom{margin:5px 0}.bottomnote{margin-bottom:8px}}@media(max-width:380px){.app{padding-left:14px;padding-right:14px}.passage-content{padding-left:20px;padding-right:20px}.mode{font-size:13px}}
+.login-gate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#faf9f6;padding:24px}.login-gate.hide{display:none}.login-box{max-width:380px;width:100%;background:#fff;border:1px solid #e9e5dd;border-radius:22px;padding:30px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 40px #152c3215;text-align:center}.login-symbol{font-size:36px}.login-box h1{font-size:24px;margin:2px}.login-box p{color:#607987;margin:0 0 9px}.login-box input{border:1px solid #cbd9d7;border-radius:12px;padding:15px}.login-box button{padding:15px}.login-box #loginMessage{min-height:20px;color:#b53c3c;font-size:13px;margin:0}.import-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 2px 12px;color:#415765;line-height:1.5}.import-body>p{font-size:14px}.import-actions{display:flex;gap:8px;margin:12px 0 18px}.import-actions button{flex:1;font-size:13px}.import-label{display:block;font-weight:700;margin:12px 0 6px}.import-body input[type=file]{width:100%;background:#fff;border:1px solid #e2e4dd;border-radius:12px;padding:12px}.import-body textarea{width:100%;resize:vertical;min-height:120px;background:#fff;border:1px solid #daddd8;border-radius:13px;padding:12px;font:12px/1.5 ui-monospace,monospace;outline:none}.import-body #importValidate{width:100%;margin:10px 0}.import-preview{padding:15px;white-space:pre-wrap;font-size:13px;min-height:70px}.import-preview strong{font-size:16px;color:#263646}.batch-entry{padding:13px;margin:9px 0;border:1px solid #e2e6e1;border-radius:12px;background:#fff;overflow-wrap:anywhere}.batch-entry .batch-title{font-weight:700;color:#243a44}.batch-entry .batch-detail{font-size:12px;color:#647982;margin:5px 0}.batch-entry .batch-state{font-size:13px;font-weight:700;white-space:pre-wrap}.batch-entry.invalid{background:#fff3f3;border-color:#f4d2d2}.batch-entry.success{background:#edf8f2;border-color:#c8e5d3}.batch-entry.skipped{background:#f4f3f0}.import-errors{color:#b33b3b;font-weight:600}.import-ok{color:#087569;font-weight:700}.import-summary{color:#617580;font-size:12px;overflow-wrap:anywhere}.import-status{min-height:30px;font-weight:700;color:#087569;white-space:pre-wrap}.import-bottom{flex:none;padding:12px 0 18px}.import-bottom button{width:100%;min-height:54px}
+/* Review UI – keeps the existing login and reading layout */
+.helper,.bottomnote{display:none!important}.bottom{display:flex;gap:8px}.bottom .next{min-width:0;flex:1;width:auto}.bottom .star{width:53px;flex:0 0 53px;padding:12px 0;font-size:25px;line-height:1;color:#a77c20}.bottom .star.saved{color:#e5a91c;background:#fff8dd;border-color:#f0d680}.bottom .gear{width:53px;flex:0 0 53px;padding:11px 0}
+.review-list{min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 0 22px;display:flex;flex-direction:column;gap:11px}.review-card{border:1px solid #dfdfd8;background:#fff;border-radius:16px;padding:15px 17px;flex:none}.review-card-title{color:#6f8186;font-size:12px;margin-bottom:9px}.review-en{font:22px/1.45 Georgia,"Times New Roman",serif;white-space:pre-wrap}.review-ja{color:#18716a;font-size:14px;line-height:1.6;margin:12px 0 2px;border-left:3px solid #b7d8d2;padding-left:10px}.review-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}.review-actions button{font-size:12px;padding:9px 11px}.review-actions .danger{color:#b85a57}.review-meta{font-size:12px;color:#7e8e93}.review-empty{color:#7e8e93;text-align:center;padding:38px 14px;font-size:14px}.review-end{flex:none;padding:11px 0 13px;display:flex;gap:8px}.review-end button{flex:1}.review-count{font-size:12px;color:#72838c}.review-menu{font-size:13px;white-space:nowrap}
+.chunk.starred:not(.current){background:rgba(255,211,69,.25);box-shadow:inset 0 -3px 0 rgba(222,161,24,.6)}.chunk.current{background:#ffe76b!important;box-shadow:none!important}
+.reviewing .modes{display:none}.reviewing #star,.reviewing #gear{display:none}.reviewing .next{width:100%;flex:1}.review-start{flex:none;padding:0 0 12px}.review-start button{width:100%;padding:13px}.reviewing .reader-card{min-height:0}
+
+/* Chunk lookup: standalone view and no page-level scrolling */
+.chunk-search-view .head{margin-bottom:8px}
+.chunk-search-view .search{margin:0;flex:1;min-width:0}
+.chunk-search-top{display:flex;align-items:center;gap:8px;flex:none;padding:4px 0 10px}
+.chunk-search-status{font-size:12px;color:#6d8288;padding:0 0 9px;flex:none}
+.chunk-search-results{flex:1;overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:1px 2px 15px}
+.chunk-hit{background:white;border:1px solid #e0dfd8;border-radius:14px;padding:15px 16px;margin-bottom:10px}
+.chunk-hit-title{font-size:12px;color:#70828b;margin-bottom:10px;line-height:1.45}
+.chunk-hit-en{font:clamp(20px,4.8vw,25px)/1.45 Georgia,"Times New Roman",serif;color:#263646;white-space:pre-wrap;overflow-wrap:anywhere}
+.chunk-hit-en mark{background:#ffe56c;border-radius:3px;padding:0 2px;color:inherit}
+.chunk-hit-ja{font-size:14px;line-height:1.6;margin:11px 0;color:#19746d;border-left:3px solid #add4ca;padding-left:10px;white-space:pre-wrap}
+.chunk-hit-open{padding:8px 11px;font-size:12px;margin-top:4px}
+.chunk-search-more{width:100%;margin:2px 0 15px}
+.shelf-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px;flex:none}
+.shelf-nav button{padding:10px 14px;font-size:14px}
+
+/* Search export controls, kept inside the dedicated no-page-scroll search screen. */
+.chunk-export-controls{display:flex;gap:8px;flex:none;padding:10px 0 max(12px,env(safe-area-inset-bottom));border-top:1px solid #e8e5de}
+.chunk-export-controls button{flex:1;min-width:0;font-size:14px;padding:12px 7px;white-space:nowrap}
+.chunk-export-controls button:disabled{opacity:.45}
+</style></head><body><div id="loginGate" class="login-gate"><form id="loginForm" class="login-box"><div class="login-symbol">🔒</div><h1>My Chunk Reader</h1><p>パスワードを入力してください</p><input type="password" name="password" id="loginPassword" autocomplete="current-password" placeholder="パスワード" required><button type="submit" class="primary">ログイン</button><p id="loginMessage" role="alert"></p></form></div><main class="app" style="visibility:hidden">
+<section class="view" id="shelf"><div class="top"><button class="link" id="backReader">‹ 読書に戻る</button><button class="link review-menu" id="openReviewList">☆ 復習</button><button class="link" id="openImporter">＋ 教材を追加</button></div><div class="head"><h1>本棚</h1><div class="meta">教材を選択してください</div></div><div class="shelf-nav"><button class="secondary" id="openChunkSearch">⌕ チャンク検索</button></div><div class="shelf-tools"><input class="search" id="filter" placeholder="タイトル・分類・説明を検索"><button class="secondary" id="reload">更新</button></div><div class="list" id="books"></div></section>
+<section class="view chunk-search-view" id="chunkSearch"><div class="top"><button class="link" id="chunkSearchBack">‹ 本棚</button><span class="brand">CHUNK SEARCH</span></div><div class="head"><h1>チャンク検索</h1><div class="meta">英文の単語・フレーズから検索</div></div><div class="chunk-search-top"><input type="search" id="chunkSearchInput" class="search" placeholder="例：for / in charge of" autocomplete="off" spellcheck="false" aria-label="検索する英語"></div><div class="chunk-search-status" id="chunkSearchStatus" role="status">検索する英単語を入力してください。</div><div class="chunk-search-results" id="chunkSearchResults"></div><div class="chunk-export-controls"><button class="secondary" id="chunkCopyJson" disabled>JSONをコピー</button><button class="primary" id="chunkDownloadJson" disabled>JSONを保存</button></div></section>
+<section class="view active" id="reader"><div class="top"><button class="link" id="shelfLink">‹ 本棚</button><button class="link" id="logoutButton" style="margin-left:auto;font-size:12px">ログアウト</button><span class="brand">スラ読み</span></div><div class="head"><h1 id="title">教材を読み込み中…</h1><div class="meta"><span class="pill" id="category">TOEIC</span><span id="clock">0:00</span></div></div><div class="modes"><button class="mode" data-mode="manual">自分で進める</button><button class="mode" data-mode="auto">流し見</button><button class="mode active" data-mode="timed">速さ計測</button></div><div class="progress"><div id="bar"></div></div><div class="reader-card" id="readerCard"><div class="passage" id="passage"><div class="passage-content" id="passageContent"></div></div><div class="card-footer"><span id="counter">1 / 1</span><button class="link" id="translationToggle">訳を隠す</button></div></div><div class="helper hide" id="helper"></div><div class="bottom"><button class="primary next" id="next">スタート</button><button class="secondary star" id="star" aria-label="この英文を復習リストに追加" title="復習リストに登録">☆</button><button class="secondary gear" id="gear" aria-label="設定">⚙️</button></div><div class="bottomnote" id="bottomNote">最後まで進むと結果が出ます</div><div class="settings" id="settings"><div class="settings-line"><button class="secondary" id="prev">前のチャンク</button><button class="secondary" id="reset">リセット</button></div><div class="settings-line"><label for="speed">流し見の速度（WPM）</label><input type="number" id="speed" value="180" min="60" max="600" step="10"></div></div></section>
+<section class="view" id="reviewList"><div class="top"><button class="link" id="reviewBack">‹ 本棚</button><span class="brand">REVIEW</span></div><div class="head"><h1>☆ 復習リスト</h1><div class="meta"><span id="reviewCount" class="review-count">0件</span></div></div><div class="review-start"><button class="primary" id="reviewStart">▶ ☆を一つずつ復習する</button></div><div id="reviewItems" class="review-list"><p class="review-empty">登録した英文を読み込んでいます。</p></div><div class="review-end"><button class="secondary" id="refreshReview">更新</button><button class="primary" id="aiExport">AI分析用JSON</button></div></section><section class="view" id="readingResult"><div class="resultTop">READING RESULT</div><div class="bigScore" id="wpmDisplay"></div><div class="resultDesc" id="readingStats"></div><div class="progress" style="margin-top:17px"><div style="width:100%"></div></div><div class="resultArea"><p style="margin-top:25px">今回調べた単語</p><p>調べた単語はありませんでした。</p></div><div class="actions"><button class="primary" id="takeQuiz">理解度クイズに挑戦</button><button class="primary hide" id="resultReview">正解入りの英文で復習</button><button class="primary" id="readAgain">もう一度読む</button><button class="secondary" id="resultShelf">本棚へ</button></div></section>
+<section class="view" id="quiz"><div class="quizHeading"><span>理解度クイズ</span><div class="dots" id="dots"></div></div><div class="question"><small id="qNum"></small><h2 id="qText"></h2></div><div class="answers" id="answers"></div><div class="quizBottom"><button class="primary hide" id="quizNext">次の問題へ</button><button class="secondary" id="quitQuiz">やめる（採点しない）</button></div></section>
+<section class="view" id="quizResult"><div class="resultTop">QUIZ RESULT</div><div class="reviewScore" id="quizScore"></div><div class="reviews" id="reviews"></div><div class="quizBottom"><button class="primary hide" id="quizReview">正解入りの英文を読む</button><button class="secondary" id="quizDone">閉じる</button></div></section>
+<section class="view" id="filledReview"><div class="top"><button class="link" id="backQuiz">‹ 採点結果へ</button><span class="brand">REVIEW</span></div><div class="head"><h1 id="reviewTitle"></h1></div><div class="notice">緑色の箇所が正解です。</div><div class="reviewPassage" id="filledText"></div><div class="bottom"><button class="primary" id="reviewChunks">チャンク読みで復習</button><button class="secondary" id="reviewShelf">本棚へ</button></div></section>
+<section class="view" id="importer"><div class="top"><button class="link" id="importBack">‹ 本棚</button><span class="brand">IMPORT</span></div><div class="head"><h1>教材インポート</h1><div class="meta">ログインした本人がJSONファイルから登録できます</div></div><div class="import-body"><p>1教材＝1つのJSONファイルです。通常教材と穴埋め教材のテンプレートを用意しています。</p><div class="import-actions"><button class="secondary" id="downloadStandard">通常教材の見本</button><button class="secondary" id="downloadCloze">穴埋め教材の見本</button></div><label class="import-label" for="importFile">JSONファイルを選択（複数選択可）</label><input type="file" id="importFile" accept=".json,application/json" multiple><p class="muted" style="font-size:12px">複数のJSONをまとめて選択できます。1件だけ登録したい場合は、下の欄にJSONを貼り付けて検証することもできます。</p><textarea id="importText" spellcheck="false" placeholder='{"schema_version":1,"article":{...},"chunks":[...],"questions":[]}' rows="6"></textarea><button class="secondary" id="importValidate">内容を検証する</button><div class="card import-preview" id="importPreview"><span class="muted">ここにプレビューが表示されます</span></div><p id="importStatus" class="import-status" role="status" aria-live="polite"></p></div><div class="import-bottom"><button class="primary" id="importSubmit" disabled>Supabaseに登録する</button></div></section>
+</main><script>
+(()=>{'use strict';const $=id=>document.getElementById(id);const BASE='/api/data?';
+let articles=[],article=null,chunks=[],questions=[],idx=0,activeView='reader',mode='timed',started=false,elapsed=0,startedAt=0,timer=null,autoTimer=null,showTranslation=localStorage.mcr_translation!=='false',revision=false,quizComplete=false,qIndex=0,answers=[],selected=null,appReady=false,wpm=Number(localStorage.mcr_speed)||180;
+const save=(k,v)=>localStorage.setItem('mcr_'+k,JSON.stringify(v));const saved=(k,defaultValue)=>{try{let s=localStorage.getItem('mcr_'+k);return s===null?defaultValue:JSON.parse(s)}catch{return defaultValue}};
+async function get(path,cacheKey){const parts=path.split('?');const params=new URLSearchParams(parts[1]||'');const resource=parts[0];const article=(params.get('article_id')||'').replace(/^eq\./,'');const query=new URLSearchParams({resource,article_id:article,offset:params.get('offset')||'0'});const r=await fetch(BASE+query,{cache:'no-store',credentials:'same-origin'});if(r.status===401){lock();throw Error('ログインが必要です')}if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}
+function show(view){activeView=view;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===view))}
+const words=s=>(String(s||'').replace(/\[\[\d+\]\]/g,'').match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g)||[]).length;const time=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};const total=()=>elapsed+(started?(Date.now()-startedAt)/1000:0);
+function stop(){if(timer)clearInterval(timer);if(autoTimer)clearTimeout(autoTimer);timer=autoTimer=null;started=false}
+function start(){if(started)return;started=true;startedAt=Date.now();timer=setInterval(()=>{$('clock').textContent=time(total())},250);if(mode==='auto')autoAdvance()}
+function autoAdvance(){if(autoTimer)clearTimeout(autoTimer);if(mode!=='auto'||!started)return;autoTimer=setTimeout(()=>{if(idx===chunks.length-1)finish();else{idx++;render();autoAdvance()}},Math.max(400,60000*Math.max(1,words(chunks[idx]?.english))/wpm))}
+function gapMap(){const m={};questions.forEach(q=>{if(q.blank_marker&&q.correct_fill)m[q.blank_marker]=q.correct_fill});return m}
+function drawParts(root,text,filled){const m=gapMap();for(const part of String(text||'').split(/(\[\[\d+\]\])/g)){if(!part)continue;if(/^\[\[\d+\]\]$/.test(part)){let node=document.createElement('span');node.className=filled&&m[part]?'filled':'blank';node.textContent=filled&&m[part]?m[part]:'['+part.slice(2,-2)+']';root.appendChild(node)}else root.appendChild(document.createTextNode(part))}}
+function setPadding(){const p=$('passage'),inner=$('passageContent');inner.style.paddingTop=Math.round(p.clientHeight*.29)+'px';inner.style.paddingBottom=Math.round(p.clientHeight*.90)+'px'}
+function anchor(){const p=$('passage');const current=p.querySelector('.chunk.current');if(!current)return;const first=current.getClientRects()[0];if(!first)return;let y=p.getBoundingClientRect().top;let target=p.clientHeight*.29;let diff=first.top-y-target;p.scrollTop+=diff}
+function translationFor(c){let s=c?.japanese||'';if(article?.format==='cloze'){const m=gapMap();s=s.replace(/\[\[\d+\]\]/g,x=>revision?(m[x]||'［空欄］'):'［空欄］')}return s}
+function render(){if(!article||!chunks.length)return;setPadding();$('reader').classList.toggle('reviewing',reviewMode);$('shelfLink').textContent=reviewMode?'‹ 復習リスト':'‹ 本棚';$('title').textContent=reviewMode?'☆ 復習 · '+article.title:article.title+(revision?' · 復習':'');$('category').textContent=(article.category||'TOEIC')+' ・ '+words(article.source_text||chunks.map(c=>c.english).join(' '))+'語'+(article.format==='cloze'?' ・ 穴埋め':'');$('clock').textContent=reviewMode?'':time(total());$('category').textContent=reviewMode?'☆ 復習リスト ・ '+(reviewAt+1)+' / '+reviewQueue.length:$('category').textContent;$('counter').textContent=reviewMode?(reviewAt+1)+' / '+reviewQueue.length:(idx+1)+' / '+chunks.length;$('bar').style.width=reviewMode?100*(reviewAt+1)/Math.max(1,reviewQueue.length)+'%':100*(idx+1)/chunks.length+'%';const root=$('passageContent');root.textContent='';chunks.forEach((c,i)=>{const t=document.createElement('span');t.className='chunk'+(i<idx?' done':'')+(i===idx?' current':'')+(reviewItems.some(r=>r.article_id===article.id&&r.start_position===c.position&&r.end_position===c.position)?' starred':'');drawParts(t,c.english,revision);t.addEventListener('click',()=>{if(reviewMode)return;idx=i;render()});root.appendChild(t);if(i===idx&&showTranslation){const translation=document.createElement('span');translation.className='inline-translation';translation.textContent=translationFor(c);root.appendChild(translation)}if(i<chunks.length-1){const slash=document.createElement('span');slash.className='slash';slash.textContent=' / ';root.appendChild(slash)}});$('translationToggle').textContent=showTranslation?'訳を隠す':'訳を表示';$('next').textContent=!started&&!revision&&mode==='timed'?'スタート':idx===chunks.length-1?(revision?'復習を終える':'読み終える'):'次のチャンクへ ▸';if(reviewMode)$('next').textContent=reviewAt===reviewQueue.length-1?'復習を終える ✓':'次の☆へ ▸';if(!revision&&!reviewMode)save('last',{id:article.id,idx});requestAnimationFrame(anchor);updateStar()}
+function chooseMode(m){const prev=mode;mode=m;stop();elapsed=0;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));$('helper').textContent=m==='timed'?'スタート後、「次のチャンクへ」で進みます。音は鳴りません。':m==='auto'?'設定した速度で自動的に次のチャンクへ進みます。':'「次のチャンクへ」で読み進められます。';$('next').textContent=m==='timed'&&!revision?'スタート':'次のチャンクへ ▸';render();if(m==='auto'&&appReady)start()}
+function finish(){if(revision){stop();show('quizResult');return}const sec=total();stop();elapsed=0;const n=words(article.source_text||chunks.map(c=>c.english).join(' '));$('wpmDisplay').innerHTML=(sec>0?Math.round(n*60/sec):0)+' <span>wpm</span>';$('readingStats').textContent=n+'語を '+time(sec)+' で読了';$('takeQuiz').textContent='理解度クイズに挑戦（'+questions.length+'問）';$('takeQuiz').disabled=!questions.length;reviewButtons();show('readingResult')}
+function reviewButtons(){const visible=article?.format==='cloze'&&quizComplete;$('quizReview').classList.toggle('hide',!visible);$('resultReview').classList.toggle('hide',!visible)}
+function shelf(){stop();revision=false;reviewMode=false;show('shelf');books()}
+function books(){const term=$('filter').value.toLowerCase().trim();const out=$('books');out.textContent='';let entries=articles.filter(a=>[a.title,a.category,a.description].some(s=>String(s||'').toLowerCase().includes(term)));if(!entries.length){out.textContent='教材が見つかりません。';return}entries.forEach(a=>{let b=document.createElement('button');b.className='book';let t=document.createElement('strong');t.textContent=a.title;let d=document.createElement('small');d.textContent=(a.category||'TOEIC')+(a.format==='cloze'?' ・ 穴埋め':'')+(a.description?' ・ '+a.description:'');b.append(t,d);b.onclick=()=>loadArticle(a);out.appendChild(b)})}
+async function loadBooks(){let all=[];for(let i=0;i<10000;i+=500){const batch=await get('articles?select=*&order=created_at.desc&limit=500&offset='+i,i===0?'articles_first':null);all.push(...batch);if(batch.length<500)break}articles=all;books()}
+async function loadArticle(a,restore=false){stop();article=a;try{const [c,q]=await Promise.all([get('chunks?select=*&article_id=eq.'+encodeURIComponent(a.id)+'&order=position.asc','chunks_'+a.id),get('quiz_questions?select=*&article_id=eq.'+encodeURIComponent(a.id)+'&order=position.asc','quiz_'+a.id)]);chunks=c;questions=q}catch(e){alert('教材を取得できませんでした: '+e.message);return}if(!chunks.length){alert('チャンクのない教材です');return}idx=restore?Math.max(0,Math.min(chunks.length-1,saved('last',{}).idx||0)):0;elapsed=0;revision=false;quizComplete=false;appReady=true;show('reader');chooseMode('timed')}
+function startQuiz(){if(!questions.length)return;qIndex=0;answers=[];selected=null;quizComplete=false;reviewButtons();show('quiz');drawQuestion()}
+function drawQuestion(){const q=questions[qIndex];$('qNum').textContent=q.blank_marker?'Q'+q.blank_marker.slice(2,-2):'Q'+(qIndex+1);$('qText').textContent=q.question;$('dots').textContent='';questions.forEach((_,i)=>{let d=document.createElement('span');d.className='dot'+(i===qIndex?' active':'');$('dots').appendChild(d)});const root=$('answers');root.textContent='';(q.options||[]).forEach((option,i)=>{const b=document.createElement('button');b.className='answer';let letter=document.createElement('span');letter.className='letter';letter.textContent=String.fromCharCode(65+i);let label=document.createElement('span');label.textContent=option;b.append(letter,label);b.onclick=()=>{selected=String.fromCharCode(65+i);root.querySelectorAll('.answer').forEach((x,j)=>x.classList.toggle('selected',i===j));$('quizNext').classList.remove('hide')};root.appendChild(b)});selected=null;$('quizNext').classList.add('hide');$('quizNext').textContent=qIndex===questions.length-1?'採点する':'次の問題へ'}
+function nextQuestion(){if(selected===null)return;answers.push(selected);qIndex++;if(qIndex<questions.length)drawQuestion();else score()}
+function score(){quizComplete=true;const count=questions.filter((q,i)=>q.correct_answer===answers[i]).length;$('quizScore').innerHTML=count+' <span>/ '+questions.length+' 問正解</span>';const out=$('reviews');out.textContent='';questions.forEach((q,i)=>{const ok=q.correct_answer===answers[i];const item=document.createElement('div');item.className='review'+(ok?' ok':'');let title=document.createElement('h3');title.textContent=(ok?'✓ ':'✕ ')+(q.blank_marker?'Q'+q.blank_marker.slice(2,-2):'Q'+(i+1))+'. '+q.question;item.appendChild(title);const val=letter=>q.options?.[letter.charCodeAt(0)-65]||letter;let mine=document.createElement('p');mine.textContent='あなたの答え: '+val(answers[i]);item.appendChild(mine);if(!ok){let correct=document.createElement('p');correct.textContent='正解: '+val(q.correct_answer);correct.style.color='#c94444';item.appendChild(correct)}let expl=document.createElement('div');expl.className='explain';expl.textContent='解説: '+q.explanation;item.appendChild(expl);out.appendChild(item)});reviewButtons();show('quizResult')}
+function openReview(){if(!quizComplete||article?.format!=='cloze')return;show('filledReview');$('reviewTitle').textContent=article.title;const root=$('filledText');root.textContent='';drawParts(root,article.source_text||chunks.map(c=>c.english).join(' '),true)}
+function reviewChunks(){if(!quizComplete)return;revision=true;idx=0;elapsed=0;stop();mode='manual';document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode==='manual'));show('reader');render()}
+$('shelfLink').onclick=()=>{if(reviewMode){reviewMode=false;stop();show('reviewList');refreshReviewItems().catch(()=>{});}else shelf()};$('resultShelf').onclick=shelf;$('reviewShelf').onclick=shelf;$('backReader').onclick=()=>show(article?'reader':'shelf');$('filter').oninput=books;$('reload').onclick=()=>loadBooks().catch(()=>alert('更新に失敗しました'));$('next').onclick=()=>{if(!appReady)return;if(reviewMode){advanceReview();return}if(mode==='timed'&&!started&&!revision){start();render();return}if(!started&&!revision)start();if(idx===chunks.length-1)finish();else{idx++;render()}};$('prev').onclick=()=>{if(reviewMode){if(reviewAt>0)openReviewAt(reviewAt-1);return}if(idx>0){idx--;render()}};$('reset').onclick=()=>{if(reviewMode){openReviewAt(0);return}stop();elapsed=0;idx=0;render()};$('gear').onclick=()=>$('settings').classList.toggle('open');$('translationToggle').onclick=()=>{showTranslation=!showTranslation;localStorage.mcr_translation=String(showTranslation);render()};document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>chooseMode(b.dataset.mode));$('speed').value=wpm;$('speed').onchange=()=>{wpm=Math.max(60,Math.min(600,Number($('speed').value)||180));save('speed',wpm);if(mode==='auto'&&started)autoAdvance()};$('takeQuiz').onclick=startQuiz;$('readAgain').onclick=()=>{stop();elapsed=0;revision=false;idx=0;show('reader');chooseMode('timed')};$('quizNext').onclick=nextQuestion;$('quitQuiz').onclick=()=>show('readingResult');$('quizDone').onclick=()=>show('readingResult');$('quizReview').onclick=openReview;$('resultReview').onclick=openReview;$('backQuiz').onclick=()=>show('quizResult');$('reviewChunks').onclick=reviewChunks;window.addEventListener('resize',()=>{if(activeView==='reader'&&article){setPadding();requestAnimationFrame(anchor)}});
+async function boot(){try{await loadBooks();const last=saved('last',null);let a=articles.find(x=>x.id===last?.id)||articles[0];if(a)await loadArticle(a,!!last);else shelf()}catch(e){$('title').textContent='読み込みに失敗しました';shelf()}}
+function lock(){stop();articles=[];article=null;chunks=[];questions=[];appReady=false;document.querySelector('.app').style.visibility='hidden';document.getElementById('loginGate').classList.remove('hide')}
+function unlock(){document.getElementById('loginGate').classList.add('hide');document.querySelector('.app').style.visibility='visible';boot();refreshReviewItems().catch(()=>{})}
+for(const key of Object.keys(localStorage))if(/^mcr_(articles_first|chunks_|quiz_)/.test(key))localStorage.removeItem(key);
+if('serviceWorker'in navigator){navigator.serviceWorker.getRegistrations().then(x=>x.forEach(r=>r.unregister())).catch(()=>{});if('caches'in window)caches.keys().then(keys=>keys.forEach(k=>caches.delete(k))).catch(()=>{})}
+document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();const password=document.getElementById('loginPassword').value;const msg=document.getElementById('loginMessage');msg.textContent='確認中…';try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',cache:'no-store',body:JSON.stringify({password})});if(!r.ok){const data=await r.json();throw Error(data.error||'ログイン失敗')}document.getElementById('loginPassword').value='';msg.textContent='';unlock()}catch(err){msg.textContent=err.message}});
+document.getElementById('logoutButton').onclick=async()=>{await fetch('/api/logout',{method:'POST',credentials:'same-origin'}).catch(()=>{});lock()};
+fetch('/api/session',{cache:'no-store',credentials:'same-origin'}).then(r=>r.json()).then(s=>{if(s.authenticated)unlock();else lock()}).catch(()=>lock());
+// JSON import (one file per article, multiple files per batch).
+let pendingDocument=null, pendingBatch=[],batchRunning=false;
+function sampleDocument(kind){
+  if(kind==='cloze')return {schema_version:1,article:{title:'Example: Morning Shuttle',category:'TOEIC Part 6',format:'cloze',description:'Original example',source_text:'The new shuttle [[101]] at eight. Please book online.'},chunks:[{english:'The new shuttle',japanese:'新しいシャトルは'},{english:'[[101]] at eight.',japanese:'［101］8時に。'},{english:'Please book online.',japanese:'オンラインで予約してください。'}],questions:[{type:'single',question:'Choose the word that best fits blank 101.',options:['leave','leaves','leaving','left'],correct_answer:'B',explanation:'The singular subject “shuttle” takes “leaves”.',blank_marker:'[[101]]',correct_fill:'leaves'}]};
+  return {schema_version:1,article:{title:'Example: Meeting Notice',category:'TOEIC Part 7',format:'standard',description:'Original example',source_text:'The meeting starts at nine. Please arrive early.'},chunks:[{english:'The meeting starts',japanese:'会議は始まる'},{english:'at nine.',japanese:'9時に。'},{english:'Please arrive early.',japanese:'早めに来てください。'}],questions:[]};
+}
+function downloadJson(kind){
+ const value=JSON.stringify(sampleDocument(kind),null,2);const blob=new Blob([value],{type:'application/json;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='my-chunk-reader-'+kind+'-template.json';a.click();URL.revokeObjectURL(url);
+}
+function validateDocument(d){
+ const errors=[];
+ if(!d||typeof d!=='object'||Array.isArray(d))return ['JSONの最上位はオブジェクトにしてください'];
+ if(d.schema_version!==1)errors.push('schema_version は 1 にしてください');
+ const a=d.article;if(!a||typeof a!=='object')errors.push('article が必要です');
+ else{if(typeof a.title!=='string'||!a.title.trim())errors.push('タイトルを入力してください');if(typeof a.source_text!=='string'||!a.source_text.trim())errors.push('英文全体を source_text に入力してください');if(!['standard','cloze'].includes(a.format))errors.push('format は standard または cloze');}
+ if(!Array.isArray(d.chunks)||!d.chunks.length)errors.push('チャンクが1つ以上必要です');
+ else if(d.chunks.length>1500)errors.push('チャンクは最大1500個です');
+ else d.chunks.forEach((c,i)=>{if(typeof c?.english!=='string'||!c.english.trim()||typeof c?.japanese!=='string')errors.push('チャンク '+(i+1)+' の英語・日本語訳を確認してください')});
+ if(!Array.isArray(d.questions))errors.push('questions は配列です。クイズがなければ [] にしてください');
+ else if(d.questions.length>100)errors.push('クイズは最大100問です');
+ else d.questions.forEach((q,i)=>{if(!q||q.type!=='single'||!Array.isArray(q.options)||q.options.length!==4||!['A','B','C','D'].includes(q.correct_answer)||!q.question||!q.explanation)errors.push('クイズ '+(i+1)+' の形式、4択、正解、解説を確認してください')});
+ if(a?.format==='cloze'&&Array.isArray(d.questions)){
+ const markers=[...String(a.source_text||'').matchAll(/\[\[\d+\]\]/g)].map(m=>m[0]);const expected=[...new Set(markers)];
+ if(!expected.length)errors.push('穴埋め教材には [[101]] のような空欄が必要です');
+ for(const m of expected){const matches=d.questions.filter(q=>q.blank_marker===m&&typeof q.correct_fill==='string'&&q.correct_fill.trim());if(matches.length!==1)errors.push(m+' に対応する問題と correct_fill が1つ必要です')}
+ for(const q of d.questions)if(!expected.includes(q.blank_marker))errors.push('本文に存在しない空欄 '+(q.blank_marker||'未指定')+' があります');
+ }
+ if(a?.format==='standard'&&Array.isArray(d.questions)&&d.questions.some(q=>q.blank_marker!=null||q.correct_fill!=null))errors.push('通常教材には blank_marker / correct_fill を設定しません');
+ return errors.slice(0,15);
+}
+function addText(parent,tag,css,textValue){const el=document.createElement(tag);if(css)el.className=css;el.textContent=textValue;parent.appendChild(el);return el}
+function duplicateKey(d){return String(d?.article?.title||'').trim().toLocaleLowerCase()}
+function renderBatch(){
+ const root=$('importPreview');root.replaceChildren();
+ const ready=pendingBatch.filter(e=>e.state==='ready').length;
+ const invalid=pendingBatch.filter(e=>e.state==='invalid').length;
+ const completed=pendingBatch.filter(e=>['success','skipped'].includes(e.state)).length;
+ addText(root,'strong','',pendingBatch.length+' ファイルを選択');
+ addText(root,'p','', '登録待ち '+ready+'件 / エラー '+invalid+'件 / 処理済み '+completed+'件');
+ pendingBatch.forEach((e,i)=>{
+  const box=document.createElement('div');box.className='batch-entry '+(e.state==='invalid'?'invalid':e.state==='success'?'success':e.state==='skipped'?'skipped':'');root.appendChild(box);
+  addText(box,'div','batch-title',(i+1)+'. '+(e.data?.article?.title||e.fileName));
+  addText(box,'div','batch-detail',e.fileName+' · '+(e.data?.article?.format||'—')+' · '+(e.data?.chunks?.length??0)+'チャンク · '+(e.data?.questions?.length??0)+'問');
+  const names={ready:'登録待ち',invalid:'検証エラー',uploading:'登録中…',success:'登録成功',skipped:'登録済みのためスキップ',failed:'登録失敗'};
+  addText(box,'div','batch-state',names[e.state]+(e.message?'：'+e.message:''));
+ });
+ $('importSubmit').disabled=batchRunning||ready===0;
+ $('importSubmit').textContent='登録する（'+ready+'件）';
+}
+function showSingleDocument(d,filename){
+ pendingBatch=[];const errs=validateDocument(d);pendingDocument=errs.length?null:d;
+ const root=$('importPreview');root.replaceChildren();addText(root,'strong','',d?.article?.title||filename||'プレビュー');
+ addText(root,'p','', '形式: '+(d?.article?.format||'—')+'　チャンク: '+(d?.chunks?.length??0)+'　クイズ: '+(d?.questions?.length??0));
+ addText(root,'p',errs.length?'import-errors':'import-ok',errs.length?errs.join('\n'):'検証OK。登録ボタンを押すと教材をSupabaseに保存します。');
+ if(d?.article?.source_text)addText(root,'p','import-summary',String(d.article.source_text).slice(0,420)+(d.article.source_text.length>420?'…':''));
+ $('importSubmit').disabled=!!errs.length;$('importSubmit').textContent='Supabaseに登録する';$('importStatus').textContent='';
+}
+function openImporter(){stop();show('importer');}
+$('openImporter').onclick=openImporter;
+$('importBack').onclick=()=>{if(batchRunning)return;show('shelf');books()};
+$('importFile').onchange=async(e)=>{
+ if(batchRunning)return;
+ const files=Array.from(e.target.files||[]);if(!files.length)return;
+ pendingDocument=null;pendingBatch=[];$('importText').value='';$('importStatus').textContent='ファイルを確認しています…';$('importSubmit').disabled=true;
+ const seen=new Set();
+ for(const file of files){
+  const entry={fileName:file.name,data:null,state:'invalid',message:''};
+  if(file.size>250000){entry.message='250KBを超えています';pendingBatch.push(entry);continue}
+  if(!file.name.toLowerCase().endsWith('.json')){entry.message='JSONファイルを選んでください';pendingBatch.push(entry);continue}
+  try{
+   const data=JSON.parse(await file.text());entry.data=data;
+   const errs=validateDocument(data);
+   if(errs.length){entry.message=errs.join(' / ')}
+   else if(seen.has(duplicateKey(data))){entry.message='選択したファイル内でタイトルが重複しています'}
+   else{entry.state='ready';seen.add(duplicateKey(data))}
+  }catch{entry.message='JSONの構文が正しくありません'}
+  pendingBatch.push(entry);
+ }
+ renderBatch();$('importStatus').textContent='各ファイルの検証が終わりました。登録待ちの教材だけを登録できます。';
+};
+$('importValidate').onclick=()=>{if(batchRunning)return;pendingBatch=[];$('importFile').value='';try{showSingleDocument(JSON.parse($('importText').value),'入力内容')}catch{pendingDocument=null;$('importSubmit').disabled=true;$('importStatus').textContent='JSONの構文が正しくありません'}};
+$('downloadStandard').onclick=()=>downloadJson('standard');
+$('downloadCloze').onclick=()=>downloadJson('cloze');
+async function postImport(d){const r=await fetch('/api/import',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),credentials:'same-origin'});let data={};try{data=await r.json()}catch{}if(!r.ok){const err=new Error(data.error||'登録エラー');err.code=r.status;throw err}return data}
+$('importSubmit').onclick=async()=>{
+ if(batchRunning)return;
+ if(pendingBatch.length){
+  if(!pendingBatch.some(e=>e.state==='ready'))return;
+  batchRunning=true;$('importFile').disabled=true;$('importValidate').disabled=true;$('importSubmit').disabled=true;
+  let successes=0,skipped=0,failed=0;
+  for(const e of pendingBatch){
+   if(e.state!=='ready')continue;
+   e.state='uploading';renderBatch();$('importStatus').textContent='登録中… '+(successes+skipped+failed+1)+'件目';
+   try{await postImport(e.data);e.state='success';successes++}
+   catch(err){if(err.code===409){e.state='skipped';e.message='既存の教材と重複';skipped++}
+   else{e.state='failed';e.message=err.message;failed++}}
+   renderBatch();
+  }
+  batchRunning=false;$('importFile').disabled=false;$('importValidate').disabled=false;
+  renderBatch();$('importStatus').textContent='完了：成功 '+successes+'件、重複スキップ '+skipped+'件、失敗 '+failed+'件。修正する場合はファイルを選び直してください。';
+  if(successes)try{await loadBooks()}catch{};
+  return;
+ }
+ if(!pendingDocument)return;
+ const button=$('importSubmit');button.disabled=true;$('importStatus').textContent='登録中…';
+ try{const result=await postImport(pendingDocument);$('importStatus').textContent='登録成功：'+result.article.title+'（'+result.article.chunks+'チャンク・'+result.article.questions+'問）';pendingDocument=null;$('importText').value='';$('importFile').value='';await loadBooks()}
+ catch(e){$('importStatus').textContent=e.message;button.disabled=false}
+};
+
+/* Review-list functionality: existing session cookie and login form are unchanged. */
+let reviewItems=[],starPending=false,reviewMode=false,reviewQueue=[],reviewAt=0,reviewBusy=false;
+function sentenceRange(){if(!article||!chunks.length)return null;const position=chunks[idx]?.position;if(!Number.isInteger(position))return null;return {article_id:article.id,start_position:position,end_position:position}}
+function matchingReview(){const range=sentenceRange();return range?reviewItems.find(r=>r.article_id===range.article_id&&r.start_position===range.start_position&&r.end_position===range.end_position):null}
+function updateStar(){const b=$('star');if(!b)return;const found=matchingReview();b.textContent=found?'★':'☆';b.classList.toggle('saved',!!found);b.setAttribute('aria-label',found?'このチャンクを復習リストから削除':'このチャンクを復習リストに追加');b.title=found?'登録済み（タップで解除）':'このチャンクを復習リストに保存';b.disabled=starPending||reviewMode||!article||!chunks.length}
+async function reviewAPI(method,body){const r=await fetch('/api/reviews',{method,headers:{'Content-Type':'application/json'},credentials:'same-origin',cache:'no-store',body:body?JSON.stringify(body):undefined});if(r.status===401){lock();throw Error('ログインが必要です')}let data={};try{data=await r.json()}catch{}if(!r.ok)throw Error(data.error||'復習リストにアクセスできません');return data}
+async function refreshReviewItems(){reviewItems=await reviewAPI('GET');renderReviewItems();if(article&&activeView==='reader')render();else updateStar();return reviewItems}
+async function startReviewAt(id){if(!reviewItems.length){alert('復習するチャンクがありません');return}reviewQueue=reviewItems.slice();const pos=id?reviewQueue.findIndex(r=>r.id===id):0;reviewAt=pos<0?0:pos;reviewMode=true;reviewBusy=false;await openReviewAt(reviewAt)}
+async function openReviewAt(n){if(!reviewMode||!reviewQueue.length)return;reviewAt=Math.max(0,Math.min(n,reviewQueue.length-1));const item=reviewQueue[reviewAt];const a=articles.find(a=>a.id===item.article_id);if(!a){alert('教材が見つかりません');reviewMode=false;show('reviewList');return}stop();if(article?.id!==a.id||!chunks.length){await loadArticle(a);if(!article||article.id!==a.id||!chunks.length){reviewMode=false;show('reviewList');return}}idx=Math.max(0,chunks.findIndex(c=>c.position===item.start_position));revision=false;mode='manual';elapsed=0;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode==='manual'));$('settings').classList.remove('open');show('reader');render()}
+async function advanceReview(){if(!reviewMode||reviewBusy)return;reviewBusy=true;$('next').disabled=true;const item=reviewQueue[reviewAt];try{await reviewAPI('PATCH',{id:item.id});if(reviewAt+1<reviewQueue.length){await openReviewAt(reviewAt+1)}else{reviewMode=false;stop();show('reviewList');await refreshReviewItems();}}catch(e){alert('復習の記録に失敗しました: '+e.message)}finally{reviewBusy=false;$('next').disabled=false;if(reviewMode)render()}}
+function renderReviewItems(){const root=$('reviewItems');root.replaceChildren();$('reviewCount').textContent=reviewItems.length+'件';if(!reviewItems.length){const p=document.createElement('p');p.className='review-empty';p.textContent='まだ登録はありません。読書画面で☆を押すと、ここに英文が追加されます。';root.append(p);return}for(const r of reviewItems){const box=document.createElement('div');box.className='review-card';const heading=document.createElement('div');heading.className='review-card-title';heading.textContent=r.title||'教材';const en=document.createElement('div');en.className='review-en';en.textContent=r.english||'';const ja=document.createElement('div');ja.className='review-ja hide';ja.textContent=r.japanese||'';const meta=document.createElement('div');meta.className='review-meta';meta.textContent='復習 '+r.review_count+'回'+(r.start_position===r.end_position?'':' ・ 旧形式の複数チャンク');const actions=document.createElement('div');actions.className='review-actions';const toggle=document.createElement('button');toggle.className='secondary';toggle.textContent='訳を表示';toggle.onclick=()=>{ja.classList.toggle('hide');toggle.textContent=ja.classList.contains('hide')?'訳を表示':'訳を隠す'};const study=document.createElement('button');study.className='secondary';study.textContent='この項目から復習';study.onclick=()=>startReviewAt(r.id);const open=document.createElement('button');open.className='secondary';open.textContent='本文で読む';open.onclick=async()=>{reviewMode=false;const a=articles.find(x=>x.id===r.article_id);if(!a){alert('教材が見つかりません');return}await loadArticle(a);idx=Math.max(0,chunks.findIndex(c=>c.position===r.start_position));chooseMode('manual');render()};const mark=document.createElement('button');mark.className='secondary';mark.textContent='復習した ✓';mark.onclick=async()=>{mark.disabled=true;try{await reviewAPI('PATCH',{id:r.id});await refreshReviewItems()}catch(e){alert(e.message);mark.disabled=false}};const remove=document.createElement('button');remove.className='secondary danger';remove.textContent='削除';remove.onclick=async()=>{remove.disabled=true;try{await reviewAPI('DELETE',{id:r.id});await refreshReviewItems()}catch(e){alert(e.message);remove.disabled=false}};actions.append(toggle,study,open,mark,remove);box.append(heading,en,ja,meta,actions);root.append(box)}}
+$('star').onclick=async()=>{if(starPending)return;const range=sentenceRange();if(!range)return;starPending=true;updateStar();try{const existing=matchingReview();if(existing)await reviewAPI('DELETE',{id:existing.id});else await reviewAPI('POST',range);await refreshReviewItems()}catch(e){alert('☆の保存に失敗しました: '+e.message)}finally{starPending=false;updateStar()}};
+$('openReviewList').onclick=async()=>{stop();show('reviewList');try{await refreshReviewItems()}catch(e){alert(e.message)}};
+$('reviewBack').onclick=shelf;
+$('reviewStart').onclick=()=>startReviewAt();
+$('refreshReview').onclick=async()=>{try{await refreshReviewItems()}catch(e){alert(e.message)}};
+$('aiExport').onclick=()=>{window.open('/api/ai/reviews?download=1','_blank','noopener')};
+
+/* Chunk search uses the existing password session and a read-only server API. */
+let chunkSearchGeneration=0,chunkSearchTimer=null,chunkSearchItems=[],chunkSearchOffset=0,chunkSearchHasMore=false,chunkExportBusy=false;
+function chunkSearchStatus(message){$('chunkSearchStatus').textContent=message}
+function updateChunkExportButtons(){
+ const q=$('chunkSearchInput').value.trim();
+ const valid=/^[A-Za-z][A-Za-z '\-]{0,79}$/.test(q);
+ $('chunkCopyJson').disabled=chunkExportBusy||!valid;
+ $('chunkDownloadJson').disabled=chunkExportBusy||!valid;
+}
+function chunkSearchRenderHits(append=false){const root=$('chunkSearchResults');if(!append)root.replaceChildren();root.querySelector('.chunk-search-more')?.remove();
+const q=$('chunkSearchInput').value.trim();
+for(const hit of chunkSearchItems){
+ const card=document.createElement('div');card.className='chunk-hit';const title=document.createElement('div');title.className='chunk-hit-title';title.textContent=hit.title+' ・ '+(hit.category||'教材');const en=document.createElement('div');en.className='chunk-hit-en';
+ const source=String(hit.english||'');const pos=source.toLocaleLowerCase().indexOf(q.toLocaleLowerCase());
+ if(pos<0){en.textContent=source}else{en.append(document.createTextNode(source.slice(0,pos)));const mark=document.createElement('mark');mark.textContent=source.slice(pos,pos+q.length);en.append(mark,document.createTextNode(source.slice(pos+q.length)))}
+ const jp=document.createElement('div');jp.className='chunk-hit-ja';jp.textContent=hit.japanese||'（訳なし）';
+ const button=document.createElement('button');button.className='secondary chunk-hit-open';button.textContent='このチャンクを読む ›';button.onclick=async()=>{const a=articles.find(x=>x.id===hit.article_id);if(!a){alert('教材が本棚に見つかりません。更新してからお試しください。');return}reviewMode=false;await loadArticle(a);if(!article||article.id!==a.id||!chunks.length)return;idx=Math.max(0,chunks.findIndex(c=>c.position===hit.position));chooseMode('manual');render()};
+ card.append(title,en,jp,button);root.append(card)
+}
+if(chunkSearchHasMore){const more=document.createElement('button');more.className='secondary chunk-search-more';more.textContent='さらに表示';more.onclick=()=>chunkSearchFetch(true);root.append(more)}
+}
+async function chunkSearchFetch(append=false){
+ const raw=$('chunkSearchInput').value.trim();
+ updateChunkExportButtons();
+ const seq=++chunkSearchGeneration;
+ if(!append){chunkSearchItems=[];chunkSearchOffset=0;chunkSearchHasMore=false;$('chunkSearchResults').replaceChildren()}
+ if(!raw){chunkSearchStatus('検索する英単語を入力してください。');return}
+ if(!/^[A-Za-z][A-Za-z '\-]{0,79}$/.test(raw)){chunkSearchStatus('英語の単語かフレーズを入力してください（80文字以内）。');return}
+ chunkSearchStatus('検索しています…');
+ try{
+ const url='/api/chunk-search?q='+encodeURIComponent(raw)+'&offset='+chunkSearchOffset;
+ const response=await fetch(url,{credentials:'same-origin',cache:'no-store'});
+ if(response.status===401){lock();return}
+ if(!response.ok){throw Error('検索に失敗しました（'+response.status+'）')}
+ const data=await response.json();
+ if(seq!==chunkSearchGeneration||raw!==$('chunkSearchInput').value.trim())return;
+ const hits=Array.isArray(data.items)?data.items:[];
+ chunkSearchHasMore=!!data.has_more;
+ chunkSearchOffset+=hits.length;
+ chunkSearchItems.push(...hits);
+ chunkSearchRenderHits(false);
+ chunkSearchStatus(chunkSearchItems.length+'件表示'+(chunkSearchHasMore?'（続きがあります）':'')+(chunkSearchItems.length===0?'：一致するチャンクはありません。':''));
+ }catch(e){if(seq!==chunkSearchGeneration)return;chunkSearchStatus(e.message)}
+}
+$('openChunkSearch').onclick=()=>{stop();show('chunkSearch');$('chunkSearchInput').focus()};
+$('chunkSearchBack').onclick=shelf;
+$('chunkSearchInput').addEventListener('input',()=>{clearTimeout(chunkSearchTimer);chunkSearchGeneration++;updateChunkExportButtons();chunkSearchTimer=setTimeout(()=>chunkSearchFetch(false),250)});
+async function collectAllChunkResults(q){
+ const items=[];let offset=0;const MAX=100000;
+ while(true){
+  const response=await fetch('/api/chunk-search?q='+encodeURIComponent(q)+'&offset='+offset,{credentials:'same-origin',cache:'no-store'});
+  if(response.status===401){lock();throw Error('ログインが必要です')}
+  if(!response.ok)throw Error('検索結果の取得に失敗しました（'+response.status+'）');
+  const result=await response.json();
+  if(!Array.isArray(result.items))throw Error('検索データの形式が正しくありません');
+  if(result.has_more&&result.items.length===0)throw Error('結果の続きを取得できません');
+  for(const item of result.items)items.push({
+   article_id:item.article_id,
+   title:item.title,
+   category:item.category,
+   position:item.position,
+   english:item.english,
+   japanese:item.japanese
+  });
+  offset+=result.items.length;
+  if(!result.has_more)break;
+  if(offset>=MAX)throw Error('検索件数が多すぎるため、出力できませんでした。検索語を絞ってください。');
+ }
+ return {
+  schema_version:1,
+  type:'chunk_search_results',
+  query:q,
+  exported_at:new Date().toISOString(),
+  total_count:items.length,
+  items
+ };
+}
+async function exportChunkSearch(kind){
+ if(chunkExportBusy)return;
+ clearTimeout(chunkSearchTimer);
+ const q=$('chunkSearchInput').value.trim();
+ if(!/^[A-Za-z][A-Za-z '\-]{0,79}$/.test(q))return;
+ chunkExportBusy=true;updateChunkExportButtons();chunkSearchStatus('全件をJSON用に取得しています…');
+ try{
+  const data=await collectAllChunkResults(q);
+  const json=JSON.stringify(data,null,2);
+  if(kind==='copy'){
+   if(!navigator.clipboard?.writeText)throw Error('このブラウザではコピーできません。JSONを保存してください。');
+   await navigator.clipboard.writeText(json);
+   chunkSearchStatus(data.total_count+'件のJSONをコピーしました。ChatGPTのチャットに貼り付けられます。');
+  }else{
+   const url=URL.createObjectURL(new Blob([json],{type:'application/json;charset=utf-8'}));
+   const link=document.createElement('a');
+   link.href=url;
+   const slug=q.toLowerCase().trim().replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,48)||'search';
+   link.download='my-chunk-reader-'+slug+'-'+new Date().toISOString().slice(0,10)+'.json';
+   document.body.appendChild(link);link.click();link.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),30000);
+   chunkSearchStatus(data.total_count+'件のJSONファイルを出力しました。ChatGPTに添付できます。');
+  }
+ }catch(error){chunkSearchStatus('JSON出力に失敗しました: '+error.message)}
+ finally{chunkExportBusy=false;updateChunkExportButtons()}
+}
+$('chunkCopyJson').onclick=()=>exportChunkSearch('copy');
+$('chunkDownloadJson').onclick=()=>exportChunkSearch('download');
+})();</script></body></html>
