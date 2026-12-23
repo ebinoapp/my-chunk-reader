@@ -1,0 +1,10 @@
+# Keep credentials and deployment artifacts out of Git.
+.env
+.env.*
+!.env.example
+.vercel/
+node_modules/
+dist/
+.out/
+.DS_Store
+*.log
