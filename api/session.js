@@ -1,0 +1,1 @@
+'use strict';const {check,headers}=require('../lib/auth');module.exports=(req,res)=>{headers(res);if(req.method!=='GET')return res.status(405).end();return res.status(200).json({authenticated:check(req)})};
